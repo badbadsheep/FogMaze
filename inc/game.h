@@ -7,6 +7,8 @@ typedef struct play_now_position{
     int y;
 }playerPosition;
 
-
+//开始检测运动
+void letsgo( ) //
 
 #endif
+
