@@ -14,7 +14,7 @@
 
 //迷宫结构体定义
 typedef struct maze_stucture{
-    int 
+    int     
 }
 
 //生成迷宫的函数
