@@ -17,9 +17,15 @@ FogMaze/
 ├── main.c       B 程序入口，负责组织游戏流程，协调迷宫、游戏逻辑和画面模块 
 │
 ├── maze.c       A 负责迷宫地图的初始化与 DFS 随机生成
-├── maze.h       
+├── maze.h    
+
+
+
 ├── game.c       B 负责玩家移动、碰撞检测、胜利判断、计时和游戏循环
 ├── game.h       
+
+
+
 ├── render.c     C 负责终端画面绘制、视野限制、光标定位和画面刷新
 ├── render.h     
 └── .gitignore   
