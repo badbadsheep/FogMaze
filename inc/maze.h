@@ -17,10 +17,10 @@
 #define DESTINATION_Y 29
 
 //用来获得迷宫数据的函数，返回值是指向首元素的指针
-int (*maze_data(void))[MAZE_SIZE]
+int (*maze_data(void))[MAZE_SIZE];
 
 //自定义Define_Maze，变量类型为int(*)[MAZE_SIZE]（指向迷宫首行的指针）
-typedef int (*Define_Maze)[MAZE_SIZE];
+typedef const int (*Define_Maze)[MAZE_SIZE];
 //这样其他模块只需要写 Define_Maze maze = maze_data(); 即可获得迷宫信息
 
 //int maze_is_wall( *maze, int x, int y);
