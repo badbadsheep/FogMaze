@@ -12,3 +12,6 @@ void letsgo( ) //
 
 #endif
 
+int (*maze)[31] = get_maze() 
+maze[i][j]
+
