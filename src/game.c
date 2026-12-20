@@ -1,24 +1,54 @@
 #include "../inc/game.h"
 #include <conio.h>    // _kbhit / _getch
-#include <time.h>     // clock / CLOCKS_PER_SEC
+#include <time.h>     // time / difftime
 
-static clock_t g_start_time;   // 开局时刻
+static time_t g_start_time;   // 开局时刻
 
-// [TODO-1] 两条赋值，用 PLAYER_START_X / PLAYER_START_Y；p 是指针，写 p->x
+//玩家初始的位置
 void game_init_player(playerPosition *p)
 {
-    (void)p;   // 占位，填完删掉
+    p->x = PLAYER_START_X;
+    p->y = PLAYER_START_Y; 
 }
 
-// [TODO-2] 1 个 if（_kbhit 探测，没键 return 0）+ 1 组 if/else if（w a s d，大小写都认）
+//检测玩家的运动行为，wsad，也就是移动方向
 int game_read_direction(int *dx, int *dy)
 {
-    (void)dx;  // 占位，填完删掉
-    (void)dy;
-    return 0;
+    if(!_kbhit)
+    {
+        return 0;
+    }
+    int ch=_getch();
+    if(ch=="w")
+    {
+        *dx=0;
+        *dy=1;
+    }
+    else if(ch=='s')
+    {
+        *dx=0;
+        *dy=-1;
+    }
+    else if(ch=='a')
+    {
+        *dx=-1;
+        *dy=0;
+    }
+    else if(ch=='d')
+    {
+        *dx=1;
+        *dy=0;
+    }
+    else 
+    {
+        return 0;
+    }
+    return 1;
+    
 }
 
 // [TODO-3] 先算 nx/ny → if 越界 return 0 → if 撞墙 return 0 → 通过才更新 p->x/p->y
+//          越界检查必须写在撞墙检查前面；查墙写 maze[nx][ny] == ISWALL（x 在前）
 int game_try_move(playerPosition *p, Define_Maze maze, int dx, int dy)
 {
     (void)p;    // 占位，填完删掉
@@ -35,12 +65,12 @@ int game_is_win(const playerPosition *p)
     return 0;
 }
 
-// [TODO-5] g_start_time = clock();
+// [TODO-5] g_start_time = time(NULL);
 void game_timer_start(void)
 {
 }
 
-// [TODO-7] return (double)(clock() - g_start_time) / CLOCKS_PER_SEC;
+// [TODO-7] return difftime(time(NULL), g_start_time);
 double game_timer_elapsed(void)
 {
     return 0.0;   // 占位，填完删掉
