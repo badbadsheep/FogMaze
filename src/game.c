@@ -14,12 +14,12 @@ void game_init_player(playerPosition *p)
 //检测玩家的运动行为，wsad，也就是移动方向
 int game_read_direction(int *dx, int *dy)
 {
-    if(!_kbhit)
+    if(!_kbhit())
     {
         return 0;
     }
     int ch=_getch();
-    if(ch=="w")
+    if(ch=='w')
     {
         *dx=0;
         *dy=1;
