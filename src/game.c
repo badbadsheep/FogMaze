@@ -22,12 +22,12 @@ int game_read_direction(int *dx, int *dy)
     if(ch=='w')
     {
         *dx=0;
-        *dy=1;
+        *dy=-1;
     }
     else if(ch=='s')
     {
         *dx=0;
-        *dy=-1;
+        *dy=1;
     }
     else if(ch=='a')
     {

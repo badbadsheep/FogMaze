@@ -17,14 +17,33 @@ int main(void)
 
      // [TODO-9] 声明玩家并调用 game_init_player(&player)，注意 &
      playerPosition player;
+     game_init_player(&player);
 
      // [TODO-10] 调用 game_timer_start()
+     game_timer_start();
 
 
      // [TODO-11] while(1)：读输入 → 试移动 → printf 顶替绘制 → 胜利则 break → Sleep(30)
+    while(1)
+    {
+        int dx=0,dy=0;
+        if(game_read_direction(&dx,&dy))
+        {
+            game_try_move(&player,maze,dx,dy);
 
+        }
+        printf("坐标(%d,%d),用时%.0f秒\n",player.x,player.y,game_timer_elapsed());
+    
+        if(game_is_win(&player))
+        {
+            break;
+        }
+        sleep(30);
+    }
 
      // [TODO-12] printf 打印 game_timer_elapsed()
+    printf("你太牛了!用%0.f秒就通关了\n",game_timer_elapsed());
+    return 0;
 
 }
 
