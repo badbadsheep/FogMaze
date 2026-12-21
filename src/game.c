@@ -46,32 +46,39 @@ int game_read_direction(int *dx, int *dy)
     return 1;
     
 }
-
-// [TODO-3] 先算 nx/ny → if 越界 return 0 → if 撞墙 return 0 → 通过才更新 p->x/p->y
-//          越界检查必须写在撞墙检查前面；查墙写 maze[nx][ny] == ISWALL（x 在前）
+//移动玩家位置，检测是否会撞到墙壁；用0/1表示成功与否，若成功则更新坐标
 int game_try_move(playerPosition *p, Define_Maze maze, int dx, int dy)
 {
-    (void)p;    // 占位，填完删掉
-    (void)maze;
-    (void)dx;
-    (void)dy;
-    return 0;
+    int nx=p->x+dx;
+    int ny=p->y+dy;
+    if(nx<0||ny<0||nx>MAZE_SIZE||ny>MAZE_SIZE)
+    {
+        return 0;
+    }
+    if(maze[nx][ny]==ISWALL)
+    {
+        return 0;
+    }
+    p->x=nx;
+    p->y=ny;
+    return 1;
+
 }
 
-// [TODO-4] return (p->x == DESTINATION_X && p->y == DESTINATION_Y);
+// 判断是否到达终点，用返回值1/0表示
 int game_is_win(const playerPosition *p)
 {
-    (void)p;   // 占位，填完删掉
-    return 0;
+    return p->x == DESTINATION_X && p->y == DESTINATION_Y;
 }
 
-// [TODO-5] g_start_time = time(NULL);
+//开始计时
 void game_timer_start(void)
 {
+    g_start_time=time(NULL);  
 }
 
-// [TODO-7] return difftime(time(NULL), g_start_time);
+//计算时间间隔
 double game_timer_elapsed(void)
 {
-    return 0.0;   // 占位，填完删掉
+    return difftime(time(NULL), g_start_time);
 }
