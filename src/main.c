@@ -38,7 +38,7 @@ int main(void)
         {
             break;
         }
-        sleep(30);
+        Sleep(30);
     }
 
      // [TODO-12] printf 打印 game_timer_elapsed()

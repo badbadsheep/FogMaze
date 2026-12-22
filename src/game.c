@@ -51,7 +51,7 @@ int game_try_move(playerPosition *p, Define_Maze maze, int dx, int dy)
 {
     int nx=p->x+dx;
     int ny=p->y+dy;
-    if(nx<0||ny<0||nx>MAZE_SIZE||ny>MAZE_SIZE)
+    if(nx<0||ny<0||nx>=MAZE_SIZE||ny>=MAZE_SIZE)
     {
         return 0;
     }
