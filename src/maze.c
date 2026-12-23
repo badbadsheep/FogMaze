@@ -13,6 +13,12 @@ static int maze[MAZE_SIZE][MAZE_SIZE] = {
      [1][1] = 1
 };
 
+//引入表示坐标变化量的二维数组
+int pos[2][4]{
+     {0, -1, 0, 1},
+     {-1, 0, 1, 0}
+};
+
 //洗牌函数（费雪-耶茨洗牌算法：随机挑一个，和倒数第1 2 3...个互换位置）
 void shuffle(int a[], int num){ //只对前num个数字进行重新排列
      int temp;
@@ -25,39 +31,18 @@ void shuffle(int a[], int num){ //只对前num个数字进行重新排列
      }
 }
 
-//随机给出一个可以走的方向和当前坐标，1234上左下右（注意eater是遇到墙0才走）
+//随机给出一个可以走的方向和当前坐标，0123上左下右（注意eater是遇到墙0才走）
 int get_direction(int x, int y){
      int num=0;
      int option[4] = {-1, -1, -1, -1}; //储存可能的方向 回溯遇到-1跳过即可 (不能初始化为0，不然以为是死胡同就放弃检查下一个)
           
      //先判断是否为墙壁，再判断2格后是否可以走（防止数组越界访问）
-     for (int i=1; i<=4; i++){
-          switch (i){
-               case 1: //向上
-                    if((y-1 != 0) && maze[x][y-2] == 0){
-                         option[num++] = 1;
-                    }
-                    break;
-
-               case 2: //向左
-                    if((x-1 != 0) && maze[x-2][y] == 0){
-                         option[num++] = 2;
-                    }
-                    break;
-
-               case 3: //向下
-                    if((y+1 != MAZE_SIZE-1) && maze[x][y+2] == 0){
-                         option[num++] = 3;
-                    }
-                    break;
-
-               case 4: //向右
-                    if((x+1 != MAZE_SIZE-1) && maze[x+2][y] == 0){
-                         option[num++] = 4;
-                    }
-                    break;
-          }
+     for (int i=1; i<=4; i++){ //遍历四个方向
+          for(int j=0; j<2; j++){ //走两格
+               if (x + pos[][])
+          } 
      }
+     
      if (num == 0) return 0;
      
      //打乱顺序，给出第一个
@@ -68,38 +53,13 @@ int get_direction(int x, int y){
 
 //递归迷宫吞噬函数。运行一次时，吞噬对应方向上2格墙壁
 void dfs_eat_maze(int x, int y){
-    int direction;
-    while((direction = get_direction(x, y) )!= 0){ //赋值优先级低于比较
-        int new_x=x, new_y=y; //计算新坐标
+int direction;
+while((direction = get_direction(x, y) )!= 0){ //赋值优先级低于比较
+     int new_x=x, new_y=y; //计算新坐标
 
-        switch(direction){
-            case 1:
-                for(int i=0; i<2; i++){
-                    maze[new_x][--new_y] = 1; 
-
-            }
-            break;
-
-            case 2:
-                for(int i=0; i<2; i++){
-                    maze[--new_x][new_y] = 1;
-                }
-                break;
-
-            case 3:
-                for(int i=0; i<2; i++){
-                    maze[new_x][++new_y] = 1;
-                }
-                break;
-
-            case 4:
-                for(int i=0; i<2; i++){ 
-                    maze[++new_x][new_y] = 1;
-                }
-                break;
-        }
-        dfs_eat_maze(new_x, new_y);//循环递归
-    }
+     
+     dfs_eat_maze(new_x, new_y);//循环递归
+}
 }
 
 //随机打通墙壁的概率
@@ -127,3 +87,5 @@ Define_Maze maze_data(void){
      trouble_maker();
      return maze; 
 }
+
+
