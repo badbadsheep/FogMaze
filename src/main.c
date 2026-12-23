@@ -15,6 +15,8 @@ int main(void)
      // 迷宫初始化，获得迷宫数组，调用时直接使用maze[i][j]
      Define_Maze maze = maze_data();
 
+
+     
      // [TODO-9] 声明玩家并调用 game_init_player(&player)，注意 &
      playerPosition player;
      game_init_player(&player);
