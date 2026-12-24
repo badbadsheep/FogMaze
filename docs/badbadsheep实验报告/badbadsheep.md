@@ -505,7 +505,62 @@ void trouble_maker(void){
 
 当前的方向判断是8个雷霆大switch-case分支。往哪走需要判断一次，怎么吞又要判断一次，实在有些冗杂，能不能巧用“坐标”来大一统？
 
-迷宫有上左下右四个方向
+迷宫有上左下右四个方向，因此我们可以直接在“方向”与“xy变化”之间建立联系，即传入0123方向时不需要第二步判断，就知道该往哪走。什么结构可以根据数字自动取出来方向？数组！
+
+建立一个xy变化量的数组，引入新变量dx dy，并把方向判定，吞噬函数进行对应的优化：
+
+```c
+int pos[2][4] = {
+     {0, -1, 0, 1},
+     {-1, 0, 1, 0}
+};
+//...
+for (int i=0; i<4; i++){ //遍历四个方向
+          int dx = pos[0][i];
+          int dy = pos[1][i];
+          
+          if ( x + 2*dx == 0 || 
+               y + 2*dy == 0 ||
+               x + 2*dx == MAZE_SIZE-1 ||
+               y + 2*dy == MAZE_SIZE-1) continue;
+
+          if (maze[x+2*dx][y+2*dy] == 0) {
+               option[num] = i;
+               num++;
+          }
+}
+//...
+    while ((direction = get_direction(x, y)) != -1) {
+        int dx = pos[0][direction];
+        int dy = pos[1][direction];
+
+        maze[x + dx][y + dy] = 1; //先吃1格
+
+        int new_x = x + 2 * dx;   //变换坐标
+        int new_y = y + 2 * dy;
+
+        maze[new_x][new_y] = 1;   //再吃当前格
+
+        dfs_eat_maze(new_x, new_y);
+    }
+```
+
+运行后可得到正常迷宫。报告写到这时队友也已经把各自部分写完，开始做测试吧！
+
+## 游戏测试
+
+执行以下gcc命令将游戏源代码编译：
+`gcc -Wall -Wextra -std=c11 -g -Iinc src/main.c src/game.c src/maze.c src/render.c -o FogMaze.exe`
+
+|参数|	作用|
+|---|---|
+gcc	|调用 GCC 编译器
+-Wall|	开启常见警告
+-Wextra|	开启更多警告
+-std=c11	|使用 C11 标准
+-g|	生成调试信息
+-Iinc	|将 inc 加入头文件搜索目录
+-o FogMaze.exe|	指定最终输出文件名
 
 
 
