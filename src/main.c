@@ -1,67 +1,92 @@
+
 #include "../inc/game.h"
 #include "../inc/maze.h"
-#include <stdio.h>      // printf
-#include <windows.h>    // Sleep
-#include <time.h>       // random time seed
+#include "../inc/render.h"
+
+#include <stdio.h>
+#include <windows.h>
+#include <time.h>
+#include <conio.h>
+#include <stdlib.h>
 
 int main(void)
 {
-    // srand以UTC时间作随机种子，决定整条随机数序列，rand() 负责依次取出序列中的数字。用来生成随机迷宫的基础，在每次运行程序的第一时间启动，因此放在main了喵。
-     srand((unsigned int)time(NULL));  
-     
-     // 强制让控制台用UTF-8输出，防止Unicode变成乱码
-     SetConsoleOutputCP(CP_UTF8);
+    /* 前置工作 */
+    srand((unsigned int)time(NULL));
+    SetConsoleOutputCP(CP_UTF8);
+    caps_lock_on();
+       
+    // 震撼开场
+    print_logo();
+    printf("\n按任意键开始游戏...");
+    _getch();
 
-     // 迷宫初始化，获得迷宫数组，调用时直接使用maze[i][j]
-     Define_Maze maze = maze_data();
-
-
-     
-     // [TODO-9] 声明玩家并调用 game_init_player(&player)，注意 &
-     playerPosition player;
-     game_init_player(&player);
-
-     // [TODO-10] 调用 game_timer_start()
-     game_timer_start();
-
-
-     // [TODO-11] while(1)：读输入 → 试移动 → printf 顶替绘制 → 胜利则 break → Sleep(30)
-    while(1)
+    /* 外层循环：控制重新开始 */
+    while (1)
     {
-        int dx=0,dy=0;
-        if(game_read_direction(&dx,&dy))
-        {
-            game_try_move(&player,maze,dx,dy);
+        // 生成新迷宫
+        Define_Maze maze = maze_data();
 
-        }
-        printf("坐标(%d,%d),用时%.0f秒\n",player.x,player.y,game_timer_elapsed());
-    
-        if(game_is_win(&player))
+        // 初始化玩家
+        playerPosition player;
+        game_init_player(&player);
+
+        // 开始计时
+        game_timer_start();
+
+        // 初始化渲染
+        render_init();
+
+
+        /* 每一局循环：当前一局的游戏过程 */
+        while (1)
         {
-            break;
+            int dx = 0;
+            int dy = 0;
+
+            // 读取输入并尝试移动
+            if (game_read_direction(&dx, &dy))
+            {
+                game_try_move(&player, maze, dx, dy);
+            }
+
+            // 绘制当前画面
+            render_draw(maze, &player, game_timer_elapsed());
+
+            // 判断是否通关
+            if (game_is_win(&player))
+            {
+                break;
+            }
+
+            Sleep(30);
         }
-        Sleep(30);
+
+        /* 当前一局结束 */
+        render_restore();
+
+        printf("\n你太牛了！用 %.1f 秒就通关了！\n",
+               game_timer_elapsed());
+
+        printf("\n按 N 重新开始");
+        printf("\n按 M 退出游戏\n");
+
+        /* 内层循环：等待玩家选择 */
+        while (1)
+        {
+            int ch = _getch();
+
+            if (ch == 'n' || ch == 'N')
+            {
+                break;
+            }
+
+            if (ch == 'm' || ch == 'M')
+            {
+                return 0;
+            }
+        }
     }
 
-     // [TODO-12] printf 打印 game_timer_elapsed()
-    printf("你太牛了!用%0.f秒就通关了\n",game_timer_elapsed());
     return 0;
-
 }
-
-
-/*单纯是用来打印迷宫的测试代码 可用可删*/
-
-//           for (int i=0; i<MAZE_SIZE; i++){
-//                for (int j=0; j<MAZE_SIZE; j++){
-//                     if (maze[i][j] == 0) {
-//                          printf("██");
-//                     }else {
-//                          printf("  ");
-//                     }
-//                }
-//             printf("\n");
-//             }
-// printf("\n按回车键退出...");
-// getchar(); //防止直接关闭终端窗口
-//     return 0;

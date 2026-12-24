@@ -6,7 +6,7 @@
 
 #include "../inc/maze.h"
 
-#define TROUBLE_MAKE_PCT 3 //打通墙壁の百分之概率
+#define TROUBLE_MAKE_PCT 5 //打通墙壁の百分之概率
 
 //迷宫数组初始化，墙壁为0，通道为1。初始状态下，除开始为1，其余都为0。
 static int maze[MAZE_SIZE][MAZE_SIZE] = {
@@ -89,20 +89,72 @@ int trouble_make_p (void){
 // 随机打通部分墙壁来增加难度
 void trouble_maker(void){
      //遍历场上所有点位（除墙壁）
-     for (int i=1; i <= MAZE_SIZE-2; i++){ //最大值要-2 防越界
-          for (int j=1; j <= MAZE_SIZE-2; j++){
-               if(maze[i][j] == 0 && trouble_make_p()){
-                    maze[i][j] = 1;
-               }
+     for (int i=1; i<MAZE_SIZE-1; i++){
+          for(int j=1; j<MAZE_SIZE-1; j++){
+               if(  
+                    (((i+j)&1) != 0 ) && //横纵坐标都为奇，即下标都为偶数时，就不打通
+                    maze[i][j] == 0  && 
+                    trouble_make_p()
+               ) maze[i][j] = 1;
           }
      }
+     
 }
 
+//迷宫初始化
+void maze_refresh(void){
+     for(int i=0; i<MAZE_SIZE; i++){
+          for(int j=0; j<MAZE_SIZE; j++){
+               maze[i][j] = 0;
+          }
+     }
+     maze[PLAYER_START_X][PLAYER_START_Y] = 1;
+}
 //真正的迷宫生成函数，返回迷宫的首地址，使其他模块可直接使用maze[i][j]来访问迷宫
 Define_Maze maze_data(void){ 
+     maze_refresh();
      dfs_eat_maze(PLAYER_START_X, PLAYER_START_Y);
      trouble_maker();
      return maze; 
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//小彩蛋。帅气的标题：
+void print_logo(void)
+{
+    printf("\n");
+
+    printf("███████╗ ██████╗  ██████╗ ███╗   ███╗ █████╗ ███████╗███████╗\n");
+    printf("██╔════╝██╔═══██╗██╔════╝ ████╗ ████║██╔══██╗╚══███╔╝██╔════╝\n");
+    printf("█████╗  ██║   ██║██║  ███╗██╔████╔██║███████║  ███╔╝ █████╗\n");
+    printf("██╔══╝  ██║   ██║██║   ██║██║╚██╔╝██║██╔══██║ ███╔╝  ██╔══╝\n");
+    printf("██║     ╚██████╔╝╚██████╔╝██║ ╚═╝ ██║██║  ██║███████╗███████╗\n");
+    printf("╚═╝      ╚═════╝  ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝\n");
+
+    printf("\n");
+    printf("   2026.12.24  |  使用WASD移动\n");
+    printf("\n");
+}

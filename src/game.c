@@ -1,8 +1,9 @@
 #include "../inc/game.h"
 #include <conio.h>    // _kbhit / _getch
 #include <time.h>     // time / difftime
+#include <windows.h>
 
-static time_t g_start_time;   // 开局时刻
+static ULONGLONG g_start_time;
 
 //玩家初始的位置
 void game_init_player(playerPosition *p)
@@ -19,22 +20,22 @@ int game_read_direction(int *dx, int *dy)
         return 0;
     }
     int ch=_getch();
-    if(ch=='w')
+    if(ch=='w' || ch=='W')
     {
         *dx=0;
         *dy=-1;
     }
-    else if(ch=='s')
+    else if(ch=='s' || ch=='S')
     {
         *dx=0;
         *dy=1;
     }
-    else if(ch=='a')
+    else if(ch=='a' || ch=='A')
     {
         *dx=-1;
         *dy=0;
     }
-    else if(ch=='d')
+    else if(ch=='d' || ch=='D')
     {
         *dx=1;
         *dy=0;
@@ -71,14 +72,26 @@ int game_is_win(const playerPosition *p)
     return p->x == DESTINATION_X && p->y == DESTINATION_Y;
 }
 
+
 //开始计时
 void game_timer_start(void)
 {
-    g_start_time=time(NULL);  
+    g_start_time = GetTickCount64();
 }
 
-//计算时间间隔
+//时间间隔
 double game_timer_elapsed(void)
 {
-    return difftime(time(NULL), g_start_time);
+    return (GetTickCount64() - g_start_time) / 1000.0;
+}
+
+//防止一开始中文输入法输不进去字，强制开启大写锁定：
+
+void caps_lock_on(void)
+{
+    if (!(GetKeyState(VK_CAPITAL) & 1))
+    {
+        keybd_event(VK_CAPITAL, 0, 0, 0);
+        keybd_event(VK_CAPITAL, 0, KEYEVENTF_KEYUP, 0);
+    }
 }

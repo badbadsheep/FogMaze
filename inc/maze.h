@@ -26,5 +26,7 @@ const int (*maze_data(void))[MAZE_SIZE];
 typedef const int (*Define_Maze)[MAZE_SIZE];
 //这样其他模块只需要写 Define_Maze maze = maze_data(); 即可获得迷宫信息
 
+//打印logo喵
+void print_logo(void);
 #endif
 
