@@ -1,3 +1,6 @@
 *.exe
 *.o
-.git
+.git/
+docs/
+.vscode/
+.gitgnore

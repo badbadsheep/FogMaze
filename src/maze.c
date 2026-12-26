@@ -6,7 +6,7 @@
 
 #include "../inc/maze.h"
 
-#define TROUBLE_MAKE_PCT 5 //打通墙壁の百分之概率
+#define TROUBLE_MAKE_PCT 3 //打通墙壁の百分之概率
 
 //迷宫数组初始化，墙壁为0，通道为1。初始状态下，除开始为1，其余都为0。
 static int maze[MAZE_SIZE][MAZE_SIZE] = {
@@ -155,6 +155,6 @@ void print_logo(void)
     printf("╚═╝      ╚═════╝  ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝\n");
 
     printf("\n");
-    printf("   2026.12.24  |  使用WASD移动\n");
+    printf("   2026.12.24  |  by 高一杨 游昊天 蒋星宇  |  使用WASD移动\n");
     printf("\n");
 }
