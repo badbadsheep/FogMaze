@@ -101,7 +101,7 @@ void trouble_maker(void){
      
 }
 
-//迷宫初始化
+//迷宫初始化。
 void maze_refresh(void){
      for(int i=0; i<MAZE_SIZE; i++){
           for(int j=0; j<MAZE_SIZE; j++){
