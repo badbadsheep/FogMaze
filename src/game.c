@@ -66,7 +66,7 @@ int game_try_move(playerPosition *p, Define_Maze maze, int dx, int dy)
 
 }
 
-// 判断是否到达终点，用返回值1/0表示
+// 判断是否到达终点，用返回值1/0表示。
 int game_is_win(const playerPosition *p)
 {
     return p->x == DESTINATION_X && p->y == DESTINATION_Y;

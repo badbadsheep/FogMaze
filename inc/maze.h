@@ -19,7 +19,7 @@
 #define DESTINATION_X 29
 #define DESTINATION_Y 29
 
-//用来获得迷宫数据的函数，返回值是指向首元素的指针
+//用来获得迷宫数据的函数，返回值是指向首元素的指针。
 const int (*maze_data(void))[MAZE_SIZE];
 
 //自定义Define_Maze，变量类型为int(*)[MAZE_SIZE]（指向迷宫首行的指针）

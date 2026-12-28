@@ -10,7 +10,7 @@ void render_init(void);
 /* 绘制一帧：以玩家为中心的 11x11 视野 + 用时（不清屏，覆盖绘制，无闪烁） */
 void render_draw(Define_Maze maze, const playerPosition *player, double elapsed);
 
-/* 游戏结束：恢复终端光标与颜色 */
+/* 游戏结束：恢复终端光标与颜色*/
 void render_restore(void);
 
 #endif
